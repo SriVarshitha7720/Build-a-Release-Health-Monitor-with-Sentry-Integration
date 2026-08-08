@@ -1,0 +1,15 @@
+{
+  "name": "release-health-monitor-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:backend": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "npm run build:frontend",
+    "sentry:release:v1.0.0": "sentry-cli releases new release-health-monitor@1.0.0 && sentry-cli releases files release-health-monitor@1.0.0 upload-sourcemaps ./frontend/dist --rewrite && sentry-cli releases finalize release-health-monitor@1.0.0",
+    "sentry:release:v1.1.0": "sentry-cli releases new release-health-monitor@1.1.0 && sentry-cli releases files release-health-monitor@1.1.0 upload-sourcemaps ./frontend/dist --rewrite && sentry-cli releases finalize release-health-monitor@1.1.0",
+    "sentry:release:v1.1.1": "sentry-cli releases new release-health-monitor@1.1.1 && sentry-cli releases files release-health-monitor@1.1.1 upload-sourcemaps ./frontend/dist --rewrite && sentry-cli releases finalize release-health-monitor@1.1.1"
+  }
+}
